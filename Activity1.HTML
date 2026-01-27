@@ -1,28 +1,27 @@
 <html>
 
 <body>
-    <h2>JavaScript Class Inheritance</h2>
-    <p id="details"></p>
+    <h2>Anime World</h2>
+    <p>These are anime characters</p>
+    <p id="Character1"></p>
+    <p id="Character2"></p>
     <script>
-        class Car {
-            constructor(brand) {
-                this.carname = brand;
+        class Anime {
+            constructor(name,year,) {
+                this.name = name;
+                this.year = year;
             }
-            present() {
-                return 'I have a ' + this.carname; 
-            }
-        }
-        class Model extends Car {
-            constructor(brand, mod) {
-                super(brand);
-                this.model = mod;
-            }
-            show() {
-                return this.present() + ', it is a ' + this.model;
+            age() {
+                let date = new Date();
+                return date.getFullYear() - this.year;
             }
         }
-        let myCar = new Model("M5", "BMW");
-        document.getElementById("details").innerHTML = myCar.show();
+        Character1 = new Anime("Goku", 1980);
+        document.getElementById("Character1").innerHTML =
+            "Anime name is " +  Character1.name + ". I was created on " + Character1.year + ".and my age is" + Character1.age();
+        Character2 = new Anime("saitama", 2005);
+        document.getElementById("Character2").innerHTML =
+            "Anime name is " + Character2.name + ". I was created on " + Character2.year + ".and my age is" + Character2.age(); 
     </script>
 </body>
 </html>
